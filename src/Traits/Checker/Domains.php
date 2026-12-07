@@ -32,6 +32,7 @@ trait Domains {
 	 * @param array<string, int> $domains The list, as keys.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function listed( string $domain, array $domains ): bool {
 		$parts = explode( '.', $domain );
@@ -52,6 +53,7 @@ trait Domains {
 	 * @param string|object $email What was given.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	private static function domain_of( string|object $email ): ?string {
 		if ( is_object( $email ) ) {
@@ -73,6 +75,7 @@ trait Domains {
 	 * @param mixed $domain What was typed.
 	 *
 	 * @return string '' when it is not text.
+	 * @since 1.0.0
 	 */
 	private static function normalize( mixed $domain ): string {
 		if ( ! is_string( $domain ) ) {
@@ -99,6 +102,7 @@ trait Domains {
 	 * @param string $domain The domain.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function host( string $domain ): string {
 		$domain = trim( $domain );

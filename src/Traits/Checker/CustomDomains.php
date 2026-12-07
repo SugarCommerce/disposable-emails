@@ -25,6 +25,7 @@ trait CustomDomains {
 	 * @param string[]|string $domains One domain or several.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function block( array|string $domains ): self {
 		foreach ( (array) $domains as $domain ) {
@@ -44,6 +45,7 @@ trait CustomDomains {
 	 * @param string[]|string $domains One domain or several.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function allow( array|string $domains ): self {
 		foreach ( (array) $domains as $domain ) {
@@ -63,6 +65,7 @@ trait CustomDomains {
 	 * @param string $domain The domain.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function unblock( string $domain ): self {
 		unset( $this->custom_blocked[ self::normalize( $domain ) ] );
@@ -76,6 +79,7 @@ trait CustomDomains {
 	 * @param string $domain The domain.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function disallow( string $domain ): self {
 		unset( $this->custom_allowed[ self::normalize( $domain ) ] );
@@ -90,6 +94,7 @@ trait CustomDomains {
 	 * @param bool   $persist Write the file now.
 	 *
 	 * @return bool False when the domain is empty or the file could not be written.
+	 * @since 1.0.0
 	 */
 	public function add_blocked( string $domain, bool $persist = true ): bool {
 		return $this->add( $this->custom_blocked, $this->custom_blocked_file, $domain, $persist );
@@ -102,6 +107,7 @@ trait CustomDomains {
 	 * @param bool   $persist Write the file now.
 	 *
 	 * @return bool False when it was not blocked or the file could not be written.
+	 * @since 1.0.0
 	 */
 	public function remove_blocked( string $domain, bool $persist = true ): bool {
 		return $this->remove( $this->custom_blocked, $this->custom_blocked_file, $domain, $persist );
@@ -114,6 +120,7 @@ trait CustomDomains {
 	 * @param bool   $persist Write the file now.
 	 *
 	 * @return bool False when the domain is empty or the file could not be written.
+	 * @since 1.0.0
 	 */
 	public function add_allowed( string $domain, bool $persist = true ): bool {
 		return $this->add( $this->custom_allowed, $this->custom_allowed_file, $domain, $persist );
@@ -126,6 +133,7 @@ trait CustomDomains {
 	 * @param bool   $persist Write the file now.
 	 *
 	 * @return bool False when it was not allowed or the file could not be written.
+	 * @since 1.0.0
 	 */
 	public function remove_allowed( string $domain, bool $persist = true ): bool {
 		return $this->remove( $this->custom_allowed, $this->custom_allowed_file, $domain, $persist );
@@ -137,6 +145,7 @@ trait CustomDomains {
 	 * @param string $domain The domain.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_custom_blocked( string $domain ): bool {
 		return isset( $this->custom_blocked[ self::normalize( $domain ) ] );
@@ -148,6 +157,7 @@ trait CustomDomains {
 	 * @param string $domain The domain.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_custom_allowed( string $domain ): bool {
 		return isset( $this->custom_allowed[ self::normalize( $domain ) ] );
@@ -161,6 +171,7 @@ trait CustomDomains {
 	 * @param string $domain The domain, as domain_of() gives it.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function blocked_by_you( string $domain ): bool {
 		return isset( $this->custom_blocked[ $domain ] ) || self::listed( $domain, $this->custom_blocked );
@@ -170,6 +181,7 @@ trait CustomDomains {
 	 * The domains you blocked.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public function get_custom_blocked(): array {
 		return array_map( 'strval', array_keys( $this->custom_blocked ) );
@@ -179,6 +191,7 @@ trait CustomDomains {
 	 * The domains you allowed.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public function get_custom_allowed(): array {
 		return array_map( 'strval', array_keys( $this->custom_allowed ) );
@@ -188,6 +201,7 @@ trait CustomDomains {
 	 * How many domains you blocked.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public function get_custom_blocked_count(): int {
 		return count( $this->custom_blocked );
@@ -197,6 +211,7 @@ trait CustomDomains {
 	 * How many domains you allowed.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public function get_custom_allowed_count(): int {
 		return count( $this->custom_allowed );
@@ -208,6 +223,7 @@ trait CustomDomains {
 	 * @param bool $persist Also empty their files, when named.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function clear_custom( bool $persist = false ): self {
 		$this->custom_blocked = [];
@@ -230,6 +246,7 @@ trait CustomDomains {
 	 * @param bool               $persist Write the file now.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function add( array &$entries, ?string $file, string $domain, bool $persist ): bool {
 		$domain = self::normalize( $domain );
@@ -252,6 +269,7 @@ trait CustomDomains {
 	 * @param bool               $persist Write the file now.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function remove( array &$entries, ?string $file, string $domain, bool $persist ): bool {
 		$domain = self::normalize( $domain );

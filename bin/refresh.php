@@ -15,6 +15,16 @@
  *     php bin/refresh.php --check               # say what would change, write nothing
  *     php bin/refresh.php --to=other.txt        # write somewhere else
  *
+ * Arguments and options:
+ *
+ *     <file>       read the list from this file instead of fetching it
+ *     --check      report the counts and write nothing
+ *     --to=<file>  write here (default data/disposable.txt)
+ *
+ * Exit status: 0 when the list was written, was already current, or
+ * --check ran; 1 when it was refused or could not be written, with the
+ * reason on standard error.
+ *
  * It refuses, and leaves the file as it was, when what came back is not a
  * list: a line that is not a domain (an error page, "404: Not Found" --
  * the old library shipped that as its allowlist once upstream dropped the
@@ -41,9 +51,18 @@ spl_autoload_register(
 	}
 );
 
-const SOURCE  = 'https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf';
+/**
+ * The upstream list, raw from its main branch.
+ */
+const SOURCE = 'https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf';
+/**
+ * The fewest domains a real list has; fewer means a broken download.
+ */
 const MINIMUM = 5000;
 
+/**
+ * The most that is read from the source: far more than a list could be.
+ */
 const MAXIMUM_BYTES = 16 * 1024 * 1024;
 
 if ( 'cli' !== PHP_SAPI ) {
@@ -67,9 +86,10 @@ foreach ( array_slice( $argv, 1 ) as $arg ) {
 /**
  * Stop with a message.
  *
- * @param string $message Why.
+ * @param string $message Why it stopped, for standard error.
  *
  * @return never
+ * @since 1.0.0
  */
 function refresh_fail( string $message ): never {
 	fwrite( STDERR, $message . "\n" );

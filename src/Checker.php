@@ -125,6 +125,8 @@ final class Checker {
 	 * @param string[]    $allowed   Domains of your own to allow.
 	 * @param string|null $data_path A folder holding disposable.txt and
 	 *                               allowlist.txt, instead of data/.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $blocked = [], array $allowed = [], ?string $data_path = null ) {
 		$this->data_path = $data_path ?? dirname( __DIR__ ) . '/data';
@@ -141,6 +143,7 @@ final class Checker {
 	 * it. A plugin wanting its own exceptions makes its own checker.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public static function shared(): self {
 		return self::$shared ??= new self();
@@ -154,6 +157,7 @@ final class Checker {
 	 *                             SugarCommerce\Network\Email.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_disposable( string|object $email ): bool {
 		$domain = self::domain_of( $email );
@@ -181,6 +185,7 @@ final class Checker {
 	 *                             with a domain() method.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_blocked( string|object $email ): bool {
 		$domain = self::domain_of( $email );
@@ -199,6 +204,7 @@ final class Checker {
 	 *                             with a domain() method.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_allowed( string|object $email ): bool {
 		$domain = self::domain_of( $email );
@@ -210,6 +216,7 @@ final class Checker {
 	 * How many disposable domains the list holds -- for an admin screen.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public function count(): int {
 		return count( $this->disposable() );

@@ -27,6 +27,7 @@ trait Lists {
 	 * @param string $text The file's text.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public static function parse( string $text ): array {
 		$domains = [];
@@ -46,6 +47,7 @@ trait Lists {
 	 * The disposable list, read on first use.
 	 *
 	 * @return array<string, int>
+	 * @since 1.0.0
 	 */
 	private function disposable(): array {
 		return $this->disposable ??= $this->read_list( 'disposable.txt' );
@@ -55,6 +57,7 @@ trait Lists {
 	 * The shipped allowlist, read on first use.
 	 *
 	 * @return array<string, int>
+	 * @since 1.0.0
 	 */
 	private function allowlist(): array {
 		return $this->allowlist ??= $this->read_list( 'allowlist.txt' );
@@ -66,6 +69,7 @@ trait Lists {
 	 * @param string $name The file's name.
 	 *
 	 * @return array<string, int>
+	 * @since 1.0.0
 	 */
 	private function read_list( string $name ): array {
 		$path = $this->data_path . '/' . $name;

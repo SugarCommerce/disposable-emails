@@ -26,6 +26,7 @@ trait CustomFiles {
 	 * @param string $file The file.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function load_custom_blocked( string $file ): self {
 		$this->custom_blocked_file = $file;
@@ -41,6 +42,7 @@ trait CustomFiles {
 	 * @param string $file The file.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function load_custom_allowed( string $file ): self {
 		$this->custom_allowed_file = $file;
@@ -55,6 +57,7 @@ trait CustomFiles {
 	 * @param string|null $file The file; the loaded one when null.
 	 *
 	 * @return bool False when there is no file or it could not be written.
+	 * @since 1.0.0
 	 */
 	public function save_custom_blocked( ?string $file = null ): bool {
 		return self::write_json( $this->custom_blocked, $file ?? $this->custom_blocked_file );
@@ -66,6 +69,7 @@ trait CustomFiles {
 	 * @param string|null $file The file; the loaded one when null.
 	 *
 	 * @return bool False when there is no file or it could not be written.
+	 * @since 1.0.0
 	 */
 	public function save_custom_allowed( ?string $file = null ): bool {
 		return self::write_json( $this->custom_allowed, $file ?? $this->custom_allowed_file );
@@ -77,6 +81,7 @@ trait CustomFiles {
 	 * @param string $file The file.
 	 *
 	 * @return array<string, int>
+	 * @since 1.0.0
 	 */
 	private static function read_json( string $file ): array {
 		$text    = is_readable( $file ) ? file_get_contents( $file ) : false;
@@ -101,6 +106,7 @@ trait CustomFiles {
 	 * @param string|null        $file The file.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function write_json( array $entries, ?string $file ): bool {
 		if ( null === $file ) {
