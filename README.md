@@ -115,7 +115,7 @@ it every Sunday and commits the file when it changed.
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * The intl extension, to look up a Unicode domain
 
 ## License
