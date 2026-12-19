@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/disposable-emails",
-  "description": "Tell whether an email address belongs to a disposable provider -- mailinator, guerrillamail and ten thousand like them -- from a list kept current, with your own blocked and allowed domains alongside it.",
+  "description": "Spot throwaway email addresses from a list kept up to date.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/disposable-emails",
