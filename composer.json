@@ -3,7 +3,7 @@
   "description": "Spot throwaway email addresses from a list kept up to date.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/disposable-emails",
+  "homepage": "https://github.com/SugarCommerce/disposable-emails",
   "authors": [
     {
       "name": "David Sherlock",
@@ -32,8 +32,8 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "support": {
-    "issues": "https://github.com/sugarcommerce/disposable-emails/issues",
-    "source": "https://github.com/sugarcommerce/disposable-emails"
+    "issues": "https://github.com/SugarCommerce/disposable-emails/issues",
+    "source": "https://github.com/SugarCommerce/disposable-emails"
   },
   "keywords": [
     "wordpress",
